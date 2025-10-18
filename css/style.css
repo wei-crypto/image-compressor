@@ -39,6 +39,43 @@ h1 {
     color: #86868b;
 }
 
+/* 状态提示样式 */
+.feedback {
+    display: none;
+    margin-bottom: 20px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: #f1f2f4;
+    color: #1d1d1f;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.feedback.is-visible {
+    display: block;
+}
+
+.feedback--info {
+    background: #edf4ff;
+    color: #0b5fff;
+}
+
+.feedback--success {
+    background: #e6f4ea;
+    color: #1e7a3f;
+}
+
+.feedback--error {
+    background: #fde8e8;
+    color: #c51c1c;
+}
+
+.feedback--warning {
+    background: #fff7e6;
+    color: #9f580a;
+}
+
 /* 上传区域样式 */
 .upload-area {
     background: white;
@@ -52,9 +89,17 @@ h1 {
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.upload-area:hover {
+.upload-area:hover,
+.upload-area.is-dragover {
     border-color: #0071e3;
     background: #f5f5f7;
+    box-shadow: 0 8px 16px rgba(0, 113, 227, 0.15);
+}
+
+.upload-area.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .upload-content {
@@ -171,9 +216,22 @@ input[type="range"]::-webkit-slider-thumb:hover {
     margin: 0 auto;
 }
 
+.download-btn[disabled] {
+    background: #c7c7cc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.75;
+}
+
 .download-btn:hover {
     background: #0077ed;
     transform: translateY(-2px);
+}
+
+.download-btn[disabled]:hover {
+    background: #c7c7cc;
+    transform: none;
 }
 
 .download-btn:active {
@@ -198,4 +256,4 @@ input[type="range"]::-webkit-slider-thumb:hover {
     .subtitle {
         font-size: 18px;
     }
-} 
+}
