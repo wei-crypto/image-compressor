@@ -14,8 +14,11 @@
             <p class="subtitle">简单而优雅的在线图片压缩工具</p>
         </header>
 
+        <!-- 状态提示 -->
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
         <!-- 上传区域 -->
-        <div class="upload-area" id="dropZone">
+        <div class="upload-area" id="dropZone" tabindex="0" role="button" aria-label="上传图片">
             <input type="file" id="fileInput" accept="image/png,image/jpeg" hidden>
             <div class="upload-content">
                 <svg class="upload-icon" viewBox="0 0 24 24">
@@ -61,7 +64,7 @@
 
         <!-- 下载按钮 -->
         <div class="download-area" id="downloadArea" style="display: none;">
-            <button id="downloadBtn" class="download-btn">
+            <button id="downloadBtn" class="download-btn" type="button" disabled>
                 下载压缩后的图片
             </button>
         </div>
@@ -69,4 +72,4 @@
 
     <script src="js/script.js"></script>
 </body>
-</html> 
+</html>
